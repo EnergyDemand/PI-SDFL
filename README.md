@@ -2,7 +2,7 @@
 
 Official implementation and reproducibility package for:
 
-**PI-SDFL: Trust-Gated Physics-Informed Sequential Decentralized Federated Learning for Reliable PEM Electrolyzer Prediction**
+**PI-SDFL: Physics-Informed Sequential Decentralized Federated Learning with Constraint-Aware Trust Gating**
 
 ## Overview
 
