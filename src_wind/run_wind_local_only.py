@@ -1,5 +1,5 @@
 """
-run_wind_local_only.py — Local-only reference for wind AEI experiment.
+run_wind_local_only.py — Local-only reference for wind-farm experiment.
 
 Usage:
     python run_wind_local_only.py --mode smoke
@@ -10,7 +10,7 @@ import os, sys
 import numpy as np
 import torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import common_wind_aei as C
+import common_wind as C
 from experiment_utils_wind import (
     ExperimentConfig, make_config, load_data, load_probe, build_split_manifest,
     ClientSplitWind, DEVICE, RESULTS_DIR,
@@ -61,5 +61,5 @@ def main(mode):
     print(f"\nResults saved -> {OUT_DIR}")
 
 if __name__ == "__main__":
-    args = base_arg_parser("Wind AEI Local-only reference").parse_args()
+    args = base_arg_parser("Wind-farm Local-only reference").parse_args()
     main(args.mode)

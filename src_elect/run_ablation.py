@@ -1,34 +1,29 @@
 """
-run_ablation.py — PI-SDFL ablation study for AEI Table 7.
+run_ablation.py — PI-SDFL component ablation on the controlled PEM benchmark.
 
-Runs five ablation variants of PI-SDFL on the synthetic PEM dataset
-under the same AEI frozen protocol as the clean comparison (10 seeds,
-20 rounds). PI-SDFL-full results are NOT rerun here — they already
-exist in results_new/final/PI-SDFL-full/ from the clean comparison run.
+Runs five ablation variants of PI-SDFL with the same protocol as the clean
+comparison (10 seeds, 20 rounds). PI-SDFL-full is not rerun here; its results
+are produced by run_pi_sdfl.py.
 
-Ablation variants (one change from full PI-SDFL per row):
-    PI-SDFL-no-anchor      : use_anchor=False  (no anchor regularisation)
+Ablation variants:
+    PI-SDFL-no-anchor      : use_anchor=False  (no anchor regularization)
     PI-SDFL-no-gate        : use_gate=False    (no trust gate, no rollback)
     PI-SDFL-no-mono        : use_mono_loss=False, beta_mono=0 (no L_mono)
     PI-SDFL-no-warmstart   : pretrain_ep=0     (no Client-1 warm-start)
     PI-SDFL-no-gate-no-mono: use_gate=False + use_mono_loss=False (no trust gate and no
                               monotonicity loss; hard guard retained)
 
-All variants use the PI architecture (use_hard_guard=True).
-Each variant differs from PI-SDFL-full in EXACTLY ONE design choice,
-verified by assert_exact_change() at startup.
+All variants use the PI architecture (use_hard_guard=True). Each variant differs
+from PI-SDFL-full only in the listed fields, which is checked by
+assert_exact_change() at startup.
 
-Results are saved under results_new/final/<variant-name>/seed_XXX/
-so they sit alongside existing method folders and are picked up by
-aggregate_clean_results.py (which includes all 8 method names).
+Results are saved under results/pem/<mode>/<variant-name>/seed_XXX/ and are
+collected by aggregate_clean_results.py.
 
 Usage:
     python run_ablation.py --mode smoke
     python run_ablation.py --mode pilot
     python run_ablation.py --mode final
-
-Place this file in:
-    D:\\GPU\\pi_sdfl_v2\\src_elect_new\\run_ablation.py
 """
 
 from __future__ import annotations
@@ -191,6 +186,12 @@ def run_pi_sdfl_variant(
     for r in range(cfg.rounds):
         mu_r = mu_schedule(r, cfg)
 
+        # Snapshot private heads before each round
+        head_snapshot = [
+            float(model.alpha_k.detach().item())
+            for model in models
+        ]
+
         for i in range(n):
             C.set_seed(seed + r * 100 + i + 1)
             body_incoming = C.clone_state(cyc_body)
@@ -312,6 +313,11 @@ def run_pi_sdfl_variant(
                     r2_best   = macro_r2
                     best_body = C.clone_state(ref_body)
             else:
+                # Restore private heads after rejecting the candidate
+                with torch.no_grad():
+                    for model, head_value in zip(models, head_snapshot):
+                        model.alpha_k.fill_(head_value)
+
                 prev_snap = [None] * n
 
             cyc_body = C.clone_state(ref_body)
@@ -489,7 +495,7 @@ def main(mode: str) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        description="PI-SDFL ablation study for AEI Table 7.")
+        description="PI-SDFL component ablation on the controlled PEM benchmark.")
     parser.add_argument(
         "--mode", type=str, default="smoke",
         choices=["smoke", "pilot", "final"],

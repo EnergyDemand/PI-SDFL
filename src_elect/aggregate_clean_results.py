@@ -1,8 +1,8 @@
 """
 aggregate_clean_results.py — Combine all clean-condition final runs into one summary.
 
-Reads per-seed final_metrics.json from results_new/final/<Method>/seed_*/
-and writes results_new/final/summary_clean.json with mean ± std per method.
+Reads per-seed final_metrics.json from results/pem/final/<Method>/seed_*/
+and writes results/pem/final/summary_clean.json with mean ± std per method.
 
 Run once after all clean runners and ablation runners have completed:
     python aggregate_clean_results.py

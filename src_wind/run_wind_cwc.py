@@ -1,5 +1,5 @@
 """
-run_wind_cwc.py — CWC baseline for wind AEI experiment.
+run_wind_cwc.py — CWC baseline for wind-farm experiment.
 
 Sequential ring with Fisher-weighted EWC-style regularisation.
 Generic MLP, no physics architecture.
@@ -14,7 +14,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import common_wind_aei as C
+import common_wind as C
 from experiment_utils_wind import (
     ExperimentConfig, make_config, load_data, load_probe, build_split_manifest,
     ClientSplitWind, DEVICE, RESULTS_DIR,
@@ -147,5 +147,5 @@ def main(mode):
 
 
 if __name__ == "__main__":
-    args = base_arg_parser("Wind AEI CWC sequential baseline").parse_args()
+    args = base_arg_parser("Wind-farm CWC sequential baseline").parse_args()
     main(args.mode)

@@ -98,6 +98,12 @@ def run_single(
     for r in range(cfg.rounds):
         mu_r = mu_schedule(r, cfg)
 
+        # Snapshot private heads before each round
+        head_snapshot = [
+            float(model.alpha_k.detach().item())
+            for model in models
+        ]
+
         for i in range(n):
             C.set_seed(seed + r * 100 + i + 1)
             body_incoming = C.clone_state(cyc_body)
@@ -219,6 +225,11 @@ def run_single(
                     r2_best   = macro_r2
                     best_body = C.clone_state(ref_body)
             else:
+                # Restore private heads after rejecting the candidate
+                with torch.no_grad():
+                    for model, head_value in zip(models, head_snapshot):
+                        model.alpha_k.fill_(head_value)
+
                 prev_snap = [None] * n
 
             cyc_body = C.clone_state(ref_body)

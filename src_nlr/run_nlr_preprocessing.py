@@ -3,12 +3,8 @@ run_nlr_preprocessing.py
 ========================
 NLR PEM preprocessing pipeline for PI-SDFL.
 
-Place this file in:
-    D:\\GPU\\pi_sdfl_v2\\src_nlr\\run_nlr_preprocessing.py
-
-Run:
-    cd /d D:\\GPU\\pi_sdfl_v2
-    python src_nlr\\run_nlr_preprocessing.py
+Run from the repository root:
+    python src_nlr/run_nlr_preprocessing.py
 """
 
 from __future__ import annotations
@@ -109,7 +105,7 @@ def ensure_dirs(project_dir: Path) -> Dict[str, Path]:
         "splits_raw": project_dir / "data" / "nlr_processed" / "splits_raw",
         "splits_norm":project_dir / "data" / "nlr_processed" / "splits_normalized",
         "metadata":   project_dir / "data" / "nlr_processed" / "metadata",
-        "results":    project_dir / "results_nlr",
+        "results":    project_dir / "results" / "nlr",
     }
     for p in paths.values():
         p.mkdir(parents=True, exist_ok=True)

@@ -1,5 +1,5 @@
 """
-aggregate_wind_results.py — Aggregate all wind AEI clean runs into one summary.
+aggregate_wind_results.py — Aggregate all wind-farm clean runs into one summary.
 
 Reads per-seed final_metrics.json from results/wind/clean/<Method>/seed_*/
 and writes results/wind/clean/summary_wind_clean.json.
@@ -71,7 +71,7 @@ def aggregate(results: List[Dict]) -> Dict:
 
 
 def main() -> None:
-    print(f"\nAggregating wind AEI results from: {CLEAN_DIR}\n")
+    print(f"\nAggregating wind-farm results from: {CLEAN_DIR}\n")
     summary = {}
     for method in METHODS:
         results = load_seed_metrics(method)

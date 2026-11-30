@@ -10,7 +10,7 @@ Note: clients execute sequentially on a single GPU but each starts from the
 same global_body at round r, making this mathematically equivalent to FedAvg
 with simultaneous local updates.
 
-Topology disclaimer (for manuscript):
+Topology note:
     FedAvg uses a star topology with a central aggregator;
     PI-SDFL uses a sequential ring without a central server.
 

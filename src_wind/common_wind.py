@@ -1,22 +1,20 @@
 """
-common_wind_aei.py — Shared model, physics functions, and utilities for
-the PI-SDFL wind AEI experiment.
+common_wind.py — Shared model, physics functions, and utilities for the
+PI-SDFL wind-farm experiment.
 
-Key differences from common_wind.py (ESWA):
-  - TAU_PVR = 0.05  (restored to match synthetic PEM; was incorrectly 0.10)
-  - Physics probe loaded from pre-built CSV (same design as NLR)
-  - Standardizer loaded from JSON (Client 0 / WT3 train only)
-  - Terminology: "below-rated wind-speed-power monotonicity prior"
-    NOT "Betz's law enforcement"
-  - No reference to "coordinator" — Client 0 is the initial/warm-start client
+Design notes:
+  - TAU_PVR = 0.05 (same as the controlled PEM benchmark)
+  - Physics probe loaded from a pre-built CSV (same design as NLR)
+  - Standardizer loaded from JSON (Client 0 / WT3 training data only)
+  - Constraint: below-rated wind-speed-power monotonicity prior,
+    not a Betz-law constraint
+  - Client 0 is the initial (warm-start) client; there is no coordinator
 
-Physics law (what is actually enforced):
+Physics law (what is enforced):
   dP/dV >= 0 in the below-rated operating region (1%–95% rated power).
   The hard guard guarantees P >= 0 (non-negativity).
-  Monotonicity is encouraged via L_mono regularisation only —
-  NOT architecturally guaranteed and NOT a full cubic Betz power law.
-
-Do not import common_wind.py from src_wind_aei runners. Import this file.
+  Monotonicity is encouraged via L_mono regularisation only;
+  it is not architecturally guaranteed and is not a cubic Betz power law.
 """
 
 from __future__ import annotations
@@ -56,7 +54,7 @@ NUM_HIDDEN: int = 3
 OUTPUT_DIM: int = 1
 
 EPSILON_MONO: float = 1e-3
-TAU_PVR:      float = 0.05   # restored — same as synthetic PEM
+TAU_PVR:      float = 0.05   # same as controlled PEM benchmark
 TAU_MAG:      float = 0.10
 EPSILON_R2:   float = 0.02
 CWC_LAMBDA:   float = 0.1

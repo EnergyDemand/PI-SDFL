@@ -1,14 +1,14 @@
 """
 corrupt_utils.py — Shared corruption utilities for current-injection experiments.
 
-Imported by all run_corrupt_current_*.py files.
+Imported by run_severity_sweep.py.
 Do not run this file directly.
 
 Corruption target: Client 4 (client4_data.csv, index 3).
 Only y_train of Client 4 is modified.
 Calib, audit, test, and global eval sets are never touched.
 
-Default parameters (matching verified paper results):
+Default parameters (severe-corruption setting):
     quantile = 0.80   top 20% of training rows by current
     frac     = 1.00   full inversion of current effect
 """
@@ -211,7 +211,7 @@ def print_corruption_summary(diag: Dict) -> None:
 def make_corrupt_config(mode: str) -> Tuple[float, float]:
     """
     Return (quantile, frac) for each mode.
-    Final and pilot use paper-verified parameters.
+    Final and pilot use the default parameters.
     Smoke uses same params but fewer seeds/rounds (controlled by ExperimentConfig).
     """
     return DEFAULT_QUANTILE, DEFAULT_FRAC

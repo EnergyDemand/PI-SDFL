@@ -1,8 +1,8 @@
 """
 aggregate_nlr_results.py — Combine all NLR clean-condition runs into one summary.
 
-Reads per-seed final_metrics.json from results_nlr/clean/<Method>/seed_*/
-and writes results_nlr/clean/summary_nlr_clean.json with mean ± std per method.
+Reads per-seed final_metrics.json from results/nlr/clean/<Method>/seed_*/
+and writes results/nlr/clean/summary_nlr_clean.json with mean ± std per method.
 
 Run once after all seven clean runners have completed:
     python aggregate_nlr_results.py

@@ -1,5 +1,5 @@
 """
-run_wind_vanilla_sequential.py — Vanilla Sequential FL baseline for wind AEI.
+run_wind_vanilla_sequential.py — Vanilla Sequential FL baseline for wind-farm.
 
 Generic MLP, sequential ring, no physics, no forgetting protection.
 
@@ -12,7 +12,7 @@ import os, sys
 import numpy as np
 import torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import common_wind_aei as C
+import common_wind as C
 from experiment_utils_wind import (
     ExperimentConfig, make_config, load_data, load_probe, build_split_manifest,
     ClientSplitWind, DEVICE, RESULTS_DIR,
@@ -108,5 +108,5 @@ def main(mode):
 
 
 if __name__ == "__main__":
-    args = base_arg_parser("Wind AEI Vanilla-Sequential baseline").parse_args()
+    args = base_arg_parser("Wind-farm Vanilla-Sequential baseline").parse_args()
     main(args.mode)

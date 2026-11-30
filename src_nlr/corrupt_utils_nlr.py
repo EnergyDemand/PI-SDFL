@@ -1,7 +1,7 @@
 """
 corrupt_utils_nlr.py — Input-space sensor fault for NLR experiments.
 
-NLR corruption design (locked):
+NLR corruption design:
   - Fault type: gain error on Client 4 current INPUT only.
   - I_fault = gain * I_train  (gain = 1.1 for primary experiment)
   - The X_train[:, 0] column is multiplied by gain.
@@ -12,8 +12,7 @@ NLR corruption design (locked):
 This is fundamentally different from corrupt_utils.py (synthetic PEM),
 which modifies y_train. Here the input is corrupted; the target is real.
 
-Terminology (locked for AEI paper):
-  "input-space sensor fault" — NOT "target corruption".
+Terminology: this is an input-space sensor fault, not a target corruption.
 """
 
 from __future__ import annotations

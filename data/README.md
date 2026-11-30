@@ -36,7 +36,7 @@ python src_nlr/run_nlr_preprocessing.py
 
 ## Wind Farm Dataset
 
-The wind-farm data used for cross-domain validation are publicly available through the Inland Wind Farm Dataset on Zenodo.
+The wind-farm data used for cross-domain validation are publicly available through the Inland-Offshore Wind Farm Dataset1 on Zenodo (DOI: 10.5281/zenodo.5516552).
 
 Place the required WT1-WT4 files in:
 

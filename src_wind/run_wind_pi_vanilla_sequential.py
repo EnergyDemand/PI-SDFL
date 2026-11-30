@@ -1,13 +1,11 @@
 """
-run_wind_pi_vanilla_sequential.py — PI-Vanilla-Sequential baseline for wind AEI.
+run_wind_pi_vanilla_sequential.py — PI-Vanilla-Sequential baseline for the wind-farm experiment.
 
 PI architecture (hard guard + L_mono) in a sequential ring.
 No gate, no anchor, no rollback.
 
-AEI fix applied:
-    L_mono is active throughout ring training (use_mono_loss=cfg.use_mono_loss).
-    The ESWA runner incorrectly disabled L_mono during ring training.
-    This runner is the corrected version used for AEI comparison.
+L_mono is active during pretraining and ring training
+(use_mono_loss=cfg.use_mono_loss).
 
 Usage:
     python run_wind_pi_vanilla_sequential.py --mode smoke
@@ -18,7 +16,7 @@ import os, sys
 import numpy as np
 import torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import common_wind_aei as C
+import common_wind as C
 from experiment_utils_wind import (
     ExperimentConfig, make_config, load_data, load_probe, build_split_manifest,
     ClientSplitWind, DEVICE, RESULTS_DIR,
@@ -61,7 +59,7 @@ def run(splits, std, cfg, seed, X_eval_norm, y_eval_raw, I_eval_phys, I_probe, x
             C.set_seed(seed + r * 100 + i + 1)
             m.set_body_state(cyc_body)
             pm_before = C.physics_metrics(m, I_probe, x_probe, std, DEVICE)
-            # L_mono active throughout ring — AEI corrected version
+            # L_mono active throughout ring training
             C.train_local(model=m, X_norm=cd.X_train, y_norm=cd.y_train, I_phys=cd.I_train,
                           n_epochs=cfg.local_epochs, lr_body=cfg.lr_body, lr_head=cfg.lr_head,
                           seed=seed + r * 100 + i + 1,
@@ -117,5 +115,5 @@ def main(mode):
 
 
 if __name__ == "__main__":
-    args = base_arg_parser("Wind AEI PI-Vanilla-Sequential (L_mono active in ring, AEI corrected)").parse_args()
+    args = base_arg_parser("Wind-farm PI-Vanilla-Sequential baseline").parse_args()
     main(args.mode)

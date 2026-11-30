@@ -12,7 +12,7 @@ Methods run at each gain level:
     PI-Vanilla-Sequential
     FedAvg
 
-Outputs saved under results_nlr/sensor_fault/gain_<gXXX>/<Method>/
+Outputs saved under results/nlr/sensor_fault/gain_<gXXX>/<Method>/
 
 Usage:
     python run_nlr_sensor_fault.py --mode smoke

@@ -222,17 +222,23 @@ __marimo__/
 
 # PI-SDFL project-specific exclusions
 
-# External/raw data
-data_wind_aei/
+# External/raw and generated data
+data/pem_raw/
 data/nlr_raw/
 data/nlr_processed/
+data/wind_raw/
+data/wind_processed/
 
 # Generated experiment outputs
-results_new/
-results_nlr/
-results_wind_aei/
 results/
 figures/
+experiments_extended/*/runs/
+experiments_extended/*/runs_*/
+experiments_extended/*/replay/
+experiments_extended/*/data/
+experiments_extended/*/data_export/
+experiments_extended/*/outputs/
+experiments_extended/*/logs/
 
 # Model checkpoints
 *.pt

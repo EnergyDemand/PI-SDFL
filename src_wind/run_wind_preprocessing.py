@@ -1,7 +1,7 @@
 """
 run_wind_preprocessing.py
 =========================
-AEI wind preprocessing pipeline for PI-SDFL.
+Wind-farm preprocessing pipeline for PI-SDFL.
 
 Protocol
 --------
@@ -61,7 +61,7 @@ Global evaluation:
 Usage
 -----
 Place raw turbine CSV files in:
-    data\\wind_raw\\
+    data/wind_raw/
 
 Files expected:
     Inland_Wind_Farm_Dataset1_WT1_.csv
@@ -69,9 +69,8 @@ Files expected:
     Inland_Wind_Farm_Dataset1_WT3_.csv
     Inland_Wind_Farm_Dataset1_WT4_.csv
 
-Then run:
-    cd /d D:\\GPU\\pi_sdfl_v2
-    python src_wind_aei\\run_wind_preprocessing.py
+Then run from the repository root:
+    python src_wind/run_wind_preprocessing.py
 """
 
 from __future__ import annotations
@@ -430,7 +429,7 @@ def main(project_dir: Path) -> None:
     dirs = ensure_dirs(project_dir)
 
     print("=" * 72)
-    print("WIND AEI PREPROCESSING")
+    print("WIND-FARM PREPROCESSING")
     print(f"Project : {project_dir}")
     print(f"Raw dir : {dirs['raw']}")
     print("=" * 72)
@@ -633,7 +632,7 @@ def main(project_dir: Path) -> None:
         "raw_rows":     int(len(global_test_raw)),
     }
     save_json(manifest,
-              dirs["metadata"] / "wind_aei_preprocessing_manifest.json")
+              dirs["metadata"] / "wind_preprocessing_manifest.json")
 
     print("\nPREPROCESSING COMPLETE")
     print(f"\nProcessed data : {dirs['processed']}")
@@ -646,12 +645,12 @@ def main(project_dir: Path) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        description="Wind AEI preprocessing for PI-SDFL.")
+        description="Wind-farm preprocessing for PI-SDFL.")
     parser.add_argument(
         "--project-dir",
         type=Path,
         default=Path(__file__).resolve().parents[1],
-        help="PI-SDFL project root (auto-detected when script is in <root>/src_wind_aei).",
+        help="PI-SDFL project root (auto-detected when script is in <root>/src_wind).",
     )
     args = parser.parse_args()
     main(args.project_dir)

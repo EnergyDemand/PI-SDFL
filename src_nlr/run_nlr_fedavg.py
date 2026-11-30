@@ -5,7 +5,7 @@ Star topology with central aggregation. Weighted body averaging by n_train.
 Private alpha_k heads are never aggregated.
 Generic MLP (use_pi=False).
 
-Topology disclaimer (manuscript):
+Topology note:
     FedAvg uses a star topology with a central aggregator;
     PI-SDFL uses a sequential ring without a central server.
 

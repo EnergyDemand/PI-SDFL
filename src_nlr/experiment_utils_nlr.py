@@ -8,7 +8,7 @@ Key differences from experiment_utils.py:
   - ClientSplitNLR holds splits in physical-unit y for evaluation
     and normalized X / normalized y for training.
   - Global evaluation set = concatenated per-client test splits.
-  - Results go to results_nlr/ (separate from results_new/).
+  - Results go to results/nlr/.
 
 Do not run this file directly.
 """

@@ -1,10 +1,8 @@
 """
-run_severity_sweep.py — Fault severity sweep for PI-SDFL AEI experiments.
+run_severity_sweep.py — Fault severity sweep on the controlled PEM benchmark.
 
 Purpose:
-    Demonstrates adaptive gate behaviour across a range of fault severities.
-    Replaces the single extreme-case (frac=1.00) from the ESWA submission
-    with a full severity profile showing:
+    Evaluates gate behaviour across a range of fault severities:
         Clean      -> nearly all rounds accepted
         Mild       -> selective acceptance begins
         Moderate   -> clear selective rejection
@@ -19,11 +17,10 @@ Corruption model:
         0.35 -> intermediate
         0.50 -> strong
         0.75 -> near-severe
-        1.00 -> full inversion (severe, paper original)
+        1.00 -> full inversion (severe)
 
     Note: I_train is never modified. This is a target-space corruption
     conditioned on high-current samples, not a true input-sensor fault.
-    Label accordingly in the manuscript.
 
 Methods run at each severity level:
     Frozen-Reference        (control — body never updates)
@@ -32,7 +29,7 @@ Methods run at each severity level:
     PI-SDFL-full            (proposed method)
 
 Output layout:
-    results_new/severity_sweep/frac_XXX/
+    results/pem/severity_sweep/frac_XXX/
         summary.json and per-method/per-seed folders matching standard format.
 
 Usage:
@@ -371,6 +368,12 @@ def run_pi_sdfl_full(
     for r in range(cfg.rounds):
         mu_r = mu_schedule(r, cfg)
 
+        # Snapshot private heads associated with the trusted reference
+        head_snapshot = [
+            float(model.alpha_k.detach().item())
+            for model in models
+        ]
+
         for i in range(n):
             C.set_seed(seed + r * 100 + i + 1)
             models[i].set_body_state(cyc_body)
@@ -433,6 +436,11 @@ def run_pi_sdfl_full(
                 best_body      = C.clone_state(ref_body)
                 n_best_updates += 1
         else:
+            # Restore the private heads associated with the trusted reference
+            with torch.no_grad():
+                for model, head_value in zip(models, head_snapshot):
+                    model.alpha_k.fill_(head_value)
+
             prev_snap = [None] * n
 
         cyc_body = C.clone_state(ref_body)
@@ -590,7 +598,7 @@ def main(mode: str, fracs: List[float]) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        description="Fault severity sweep for PI-SDFL AEI experiments")
+        description="Fault severity sweep on the controlled PEM benchmark")
     parser.add_argument(
         "--mode", type=str, default="pilot",
         choices=["smoke", "pilot", "final"],

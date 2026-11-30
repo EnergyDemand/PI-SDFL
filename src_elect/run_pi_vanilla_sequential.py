@@ -4,10 +4,8 @@ run_pi_vanilla_sequential.py — PI-Vanilla-Sequential baseline.
 PI architecture in a sequential ring without gate, anchor, or rollback.
 L_mono and hard guard are active throughout (pretrain AND ring training).
 
-Fix applied (AEI revision):
-    Ring training loop previously passed use_mono_loss=False, beta_mono=0.0,
-    silently disabling L_mono after pretraining. Corrected to use cfg values
-    and pass I_probe / x_probe as required by train_local().
+L_mono uses the cfg values in both pretraining and ring training, and
+I_probe / x_probe are passed to train_local().
 
 Usage:
     python run_pi_vanilla_sequential.py --mode smoke

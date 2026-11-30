@@ -26,10 +26,11 @@ Experiments cover:
 
 ```text
 PI-SDFL/
-├── src_elect/          Controlled PEM experiments
-├── src_nlr/            NLR PEM experiments
-├── src_wind/           Wind-farm experiments
-├── data/               Local dataset directory
+├── src_elect/              Controlled PEM experiments
+├── src_nlr/                NLR PEM experiments
+├── src_wind/               Wind-farm experiments
+├── experiments_extended/   Robustness and sensitivity analyses
+├── data/                   Local dataset directory
 ├── requirements.txt
 ├── .gitignore
 ├── LICENSE
@@ -211,6 +212,15 @@ python src_wind/run_wind_pi_vanilla_sequential.py --mode final
 python src_wind/run_wind_frozen_reference.py --mode final
 python src_wind/run_wind_pi_sdfl.py --mode final
 ```
+
+### Extended Experiments
+
+The robustness and sensitivity analyses (independent physics probes, gate
+components and thresholds, gate-probe design, operating shift, anchor
+regularization, physics forgetting, client-level deployment, and client order,
+ring size and participation) are in `experiments_extended/`. They reuse the code
+in `src_elect/`, `src_nlr/` and `src_wind/` unchanged. See
+`experiments_extended/README.md` for the order of execution.
 
 ## Reproducibility
 

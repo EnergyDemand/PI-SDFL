@@ -1,5 +1,5 @@
 """
-experiment_utils_wind.py — Shared infrastructure for all wind AEI runners.
+experiment_utils_wind.py — Shared infrastructure for all wind-farm runners.
 
 Loads pre-split, pre-normalized CSVs from data/wind_processed/splits_normalized/.
 Loads pre-built physics probe from data/wind_processed/metadata/.
@@ -23,7 +23,7 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 import torch
 
-import common_wind_aei as C
+import common_wind as C
 
 # ---------------------------------------------------------------------------
 # Paths

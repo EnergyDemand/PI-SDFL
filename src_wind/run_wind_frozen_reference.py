@@ -1,7 +1,7 @@
 """
-run_wind_frozen_reference.py — Frozen Reference control for wind AEI experiment.
+run_wind_frozen_reference.py — Frozen Reference control for wind-farm experiment.
 
-Same role as run_frozen_reference.py in src_elect_new:
+Same role as src_elect/run_frozen_reference.py:
 Builds the PI warm-start body from Client 0 (WT3), freezes it entirely,
 and evaluates without any ring training. Answers the question of whether
 PI-SDFL's gate-protection fallback is distinguishable from simply freezing.
@@ -15,7 +15,7 @@ import os, sys
 import numpy as np
 import torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import common_wind_aei as C
+import common_wind as C
 from experiment_utils_wind import (
     ExperimentConfig, make_config, load_data, load_probe, build_split_manifest,
     ClientSplitWind, DEVICE, RESULTS_DIR,
@@ -93,5 +93,5 @@ def main(mode):
 
 
 if __name__ == "__main__":
-    args = base_arg_parser("Wind AEI Frozen Reference control").parse_args()
+    args = base_arg_parser("Wind-farm Frozen Reference control").parse_args()
     main(args.mode)

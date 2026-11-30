@@ -1,5 +1,5 @@
 """
-run_wind_pi_sdfl.py — PI-SDFL proposed method for wind AEI experiment.
+run_wind_pi_sdfl.py — PI-SDFL proposed method for wind-farm experiment.
 
 Usage:
     python run_wind_pi_sdfl.py --mode smoke
@@ -10,7 +10,7 @@ import os, sys
 import numpy as np
 import torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import common_wind_aei as C
+import common_wind as C
 from experiment_utils_wind import (
     ExperimentConfig, make_config, load_data, load_probe, build_split_manifest,
     ClientSplitWind, DEVICE, RESULTS_DIR,
@@ -68,6 +68,10 @@ def run_single(splits, std, cfg, seed, X_eval_norm, y_eval_raw, I_eval_phys,
     prev_snap: List[Optional[Tuple]] = [None] * n
 
     for r in range(cfg.rounds):
+        head_snapshot = [
+            float(model.alpha_k.detach().item())
+            for model in models
+        ]
         mu_r = mu_schedule(r, cfg)
         for i in range(n):
             C.set_seed(seed + r * 100 + i + 1)
@@ -164,6 +168,10 @@ def run_single(splits, std, cfg, seed, X_eval_norm, y_eval_raw, I_eval_phys,
                     r2_best   = macro_r2
                     best_body = C.clone_state(ref_body)
             else:
+                with torch.no_grad():
+                    for model, head_value in zip(models, head_snapshot):
+                        model.alpha_k.fill_(head_value)
+
                 prev_snap = [None] * n
 
             cyc_body = C.clone_state(ref_body)
@@ -257,5 +265,5 @@ def main(mode):
 
 
 if __name__ == "__main__":
-    args = base_arg_parser("Wind AEI PI-SDFL proposed method").parse_args()
+    args = base_arg_parser("Wind-farm PI-SDFL proposed method").parse_args()
     main(args.mode)

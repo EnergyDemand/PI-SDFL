@@ -1,5 +1,5 @@
 """
-run_wind_fedavg.py — FedAvg reference baseline for wind AEI experiment.
+run_wind_fedavg.py — FedAvg reference baseline for wind-farm experiment.
 
 Star topology, sample-weighted body aggregation, same generic warm-start
 as Vanilla-Sequential. Private alpha_k heads never aggregated.
@@ -16,7 +16,7 @@ import os, sys
 import numpy as np
 import torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import common_wind_aei as C
+import common_wind as C
 from experiment_utils_wind import (
     ExperimentConfig, make_config, load_data, load_probe, build_split_manifest,
     ClientSplitWind, DEVICE, RESULTS_DIR,
@@ -116,5 +116,5 @@ def main(mode):
 
 
 if __name__ == "__main__":
-    args = base_arg_parser("Wind AEI FedAvg baseline (star topology, weighted aggregation)").parse_args()
+    args = base_arg_parser("Wind-farm FedAvg baseline (star topology, weighted aggregation)").parse_args()
     main(args.mode)

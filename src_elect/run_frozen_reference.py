@@ -1,11 +1,10 @@
 """
-run_frozen_reference.py — Frozen Reference control for PI-SDFL AEI experiments.
+run_frozen_reference.py — Frozen-Reference control on the controlled PEM benchmark.
 
 Purpose:
-    Directly answers the ESWA reviewer criticism that PI-SDFL under severe
-    corruption (0/20 accepted) is indistinguishable from simply freezing the
-    warm-start body. This runner makes that frozen baseline explicit and
-    comparable in the results tables.
+    Tests whether PI-SDFL under severe corruption, when all candidates are
+    rejected, differs from simply keeping the warm-start body fixed. This runner
+    makes that frozen baseline explicit and comparable in the results tables.
 
 Protocol:
     1. Build the same PI warm-start body as PI-SDFL (Client 1, pretrain_ep,
